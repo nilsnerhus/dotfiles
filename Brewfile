@@ -6,6 +6,7 @@ brew "flyline" # makes cmd-line easier to work with
 
 brew "git" # version control
 brew "gh" # connecting to Github
+brew "lazygit" # tui for working with git
 
 brew "neovim" # text editor
 brew "fd" # file finder
