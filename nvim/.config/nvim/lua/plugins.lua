@@ -14,12 +14,14 @@ require("mini.pairs").setup()                                -- automatically cl
 require("mini.surround").setup()                             -- adds motions for changing surrounding text
 require("mini.notify").setup()                               -- replaces the default notification UI
 require("mini.statusline").setup()                           -- prettier statusline
+MiniStatusline.section_location = function() return "" end   -- hide cursor position
 require("mini.ai").setup()                                   -- adds extra text objects
 require("cmdline").setup()                                   -- centers the :-cmdline popup
 require("which-key").setup({
 	spec = {
 		{ "<leader>t", group = "[T]oggle" },
 		{ "<leader>s", group = "[S]earch" },
+		{ "<leader>r", group = "[R]" },
 
 		{ "grn",       desc = "Re[N]ame" },
 		{ "grr",       desc = "[R]eferences" },
@@ -47,8 +49,28 @@ vim.o.background = "light"
 -- Adds R editing and evaluation commands to Neovim.
 vim.pack.add({ { src = "https://github.com/R-nvim/R.nvim" } })
 require("r").setup({
+	R_cmd = "R",
+	R_app = "arf",
+	R_args = { "--no-site-file", "--no-restore", "--no-save" },
 	user_maps_only = true,
-	disable_cmds = { "RInsertPipe", "RInsertAssign", "RmdInsertChunk" },
+	hook = {
+		on_filetype = function()
+			local function map(mode, suffix, plug, description)
+				vim.keymap.set(mode, "<leader>r" .. suffix, "<Plug>" .. plug, {
+					buffer = true,
+					remap = true,
+					desc = description,
+				})
+			end
+
+			map("n", "r", "RStart", "Start [R]")
+			map("n", "q", "RClose", "[Q]uit R")
+			map("n", "l", "RSendLine", "Send [L]ine")
+			map("x", "s", "RSendSelection", "R: Send selection")
+			map("n", "f", "RSendCurrentFun", "R: Send function")
+			map("n", "o", "ROBToggle", "R: Toggle object browser")
+		end,
+	},
 })
 
 -- --- CsvView, tabular data
