@@ -33,6 +33,12 @@ require("which-key").setup({
 	},
 })
 
+-- --- Todo comments
+-- Makes it possible to add tasks around in the code
+vim.pack.add({ { src = "https://github.com/folke/todo-comments.nvim" } })
+require("todo-comments").setup()
+vim.keymap.set("n", "<leader>st", "<cmd>TodoTelescope<CR>", { desc = "[T]odo" })
+
 -- --- Quicker, quickfix workflow
 -- Improves the built-in quickfix and location-lists
 vim.pack.add({ { src = "https://github.com/stevearc/quicker.nvim" } })
