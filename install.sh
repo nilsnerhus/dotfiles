@@ -31,7 +31,8 @@ brew upgrade                # upgrade all installed programs
 
 # --- Stow
 # Link each top-level repository directory into the home directory. GNU Stow treats those directories as packages and preserves the repository layout.
-stow --target="$HOME" */
+rm -f "$HOME/.bashrc" "$HOME/.profile" # remove existing default bash config
+stow --target="$HOME" */               # stow all files to the home directory
 
 # The setup is complete; shell configuration changes take effect in a new terminal session.
 echo "Done! Restart your terminal for the changes to take effect."
