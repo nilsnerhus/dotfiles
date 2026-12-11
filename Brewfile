@@ -7,7 +7,7 @@ brew "flyline" # makes cmd-line easier to work with
 brew "git" # version control
 brew "gh" # connecting to Github
 brew "lazygit" # tui for working with git
-brew "uv" # fast Python package and project manager
+
 
 brew "neovim" # text editor
 brew "fd" # file finder
@@ -18,6 +18,10 @@ cask "quarto" # data science publishing system
 
 brew "R" # data science scripting
 brew "arf" # better r runtime
+
 brew "Go" # programming language
+
+brew "python3" # programming language
+brew "uv" # fast Python package and project manager
 
 brew "opencode" # ai coding harness

@@ -48,6 +48,7 @@ require("nvim-treesitter").install({
 	"regex",
 	"vim",
 	"yaml",
+	"python",
 })
 
 -- --- Mason
@@ -60,6 +61,7 @@ require("mason-tool-installer").setup({
 		"rumdl", -- markdown LSP
 		"superhtml", -- html LSP
 		"tinymist", -- typst LSP
+		"ruff",  -- python LSP
 
 		"air",   -- r formatter
 		"shfmt", -- bash formatter
@@ -107,6 +109,16 @@ vim.lsp.config("tinymist", {
 	filetypes = { "typst" },
 	root_markers = { ".git" },
 })
+vim.lsp.config("tinymist", {
+	cmd = { "tinymist" },
+	filetypes = { "typst" },
+	root_markers = { ".git" },
+})
+vim.lsp.config("ruff", {
+	cmd = { "ruff", "server" },
+	filetypes = { "python" },
+	root_markers = { 'pyproject.toml', 'ruff.toml', '.ruff.toml', '.git' },
+})
 
 vim.lsp.enable({
 	"lua_ls",
@@ -114,6 +126,7 @@ vim.lsp.enable({
 	"rumdl",
 	"superhtml",
 	"tinymist",
+	"ruff",
 })
 
 -- LSP keymap for navigating to definition, mostly used to follow Markdown links
