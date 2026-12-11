@@ -1,5 +1,7 @@
 [MD013]
-enabled = false # disables line length warnings
+enabled = true
+line-length = 80
+reflow = true
 
 [MD040]
 enabled = false # removes annoying add of "txt" language for code blocks

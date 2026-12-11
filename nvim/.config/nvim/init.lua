@@ -9,6 +9,13 @@ vim.o.scrolloff = 5             -- keeps lines visible above/below the cursor
 vim.o.linebreak = true          -- wraps long lines at word boundaries, instead of chars
 vim.o.clipboard = "unnamedplus" -- uses the system clipboard
 
+-- --- Folding
+-- Use Tree-sitter folds where the active language provides fold queries.
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.o.foldlevel = 99
+vim.o.foldlevelstart = 99
+
 -- --- autocmd
 -- define a autocmd for highlighting recently copied (yanked) text
 vim.api.nvim_create_autocmd("TextYankPost", {
