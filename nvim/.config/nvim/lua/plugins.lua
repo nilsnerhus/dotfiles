@@ -8,28 +8,27 @@ vim.pack.add({
 	{ src = "https://github.com/aevre/cmdline.nvim" },
 	{ src = "https://github.com/folke/which-key.nvim" },
 	{ src = "https://github.com/nvim-tree/nvim-web-devicons" }, -- which-key dependency
-	{ src = "https://github.com/nvim-mini/mini.nvim" },  -- mini-universe dependency
+	{ src = "https://github.com/nvim-mini/mini.nvim" }, -- mini-universe dependency
 })
-require("mini.pairs").setup()                                -- automatically closes brackets and parentheses
-require("mini.surround").setup()                             -- adds motions for changing surrounding text
-require("mini.notify").setup()                               -- replaces the default notification UI
-require("mini.statusline").setup()                           -- prettier statusline
-MiniStatusline.section_location = function() return "" end   -- hide cursor position
-require("mini.ai").setup()                                   -- adds extra text objects
-require("cmdline").setup()                                   -- centers the :-cmdline popup
+require("mini.pairs").setup() -- automatically closes brackets and parentheses
+require("mini.surround").setup() -- adds motions for changing surrounding text
+require("mini.notify").setup() -- replaces the default notification UI
+require("mini.statusline").setup() -- prettier statusline
+require("mini.ai").setup() -- adds extra text objects
+require("cmdline").setup() -- centers the :-cmdline popup
 require("which-key").setup({
 	spec = {
 		{ "<leader>t", group = "[T]oggle" },
 		{ "<leader>s", group = "[S]earch" },
 		{ "<leader>r", group = "[R]" },
 
-		{ "grn",       desc = "Re[N]ame" },
-		{ "grr",       desc = "[R]eferences" },
-		{ "gri",       desc = "[I]mplementation" },
-		{ "grt",       desc = "[T]ype" },
-		{ "grd",       desc = "[D]efinition" },
-		{ "gra",       desc = "[A]ction" },
-		{ "gra",       desc = "e[X]ecute" },
+		{ "grn", desc = "Re[N]ame" },
+		{ "grr", desc = "[R]eferences" },
+		{ "gri", desc = "[I]mplementation" },
+		{ "grt", desc = "[T]ype" },
+		{ "grd", desc = "[D]efinition" },
+		{ "gra", desc = "[A]ction" },
+		{ "gra", desc = "e[X]ecute" },
 	},
 })
 
@@ -37,7 +36,7 @@ require("which-key").setup({
 -- Makes it possible to add tasks around in the code
 vim.pack.add({ { src = "https://github.com/folke/todo-comments.nvim" } })
 require("todo-comments").setup({
-	signs = false
+	signs = false,
 })
 vim.keymap.set("n", "<leader>st", "<cmd>TodoTelescope<CR>", { desc = "[T]odo" })
 
@@ -107,7 +106,7 @@ end
 -- --- Blink, completion
 -- Provides completion through LSP, filesystem paths, and BibTeX citations.
 vim.pack.add({
-	{ src = "https://github.com/Saghen/blink.cmp",        version = "v1.10.2" },
+	{ src = "https://github.com/Saghen/blink.cmp", version = "v1.10.2" },
 	{ src = "https://github.com/krissen/blink-cmp-bibtex" },
 })
 require("blink.cmp").setup({
@@ -133,7 +132,7 @@ vim.pack.add({
 })
 require("telescope").setup({
 	defaults = { file_ignore_patterns = { "^.git/" } }, -- hides meaningless git-files
-	pickers = { fd = { hidden = true } },        -- makes it possible to see dotfiles
+	pickers = { fd = { hidden = true } }, -- makes it possible to see dotfiles
 	extensions = { bibtex = { global_files = { bibtex } } },
 })
 require("telescope").load_extension("ui-select")
