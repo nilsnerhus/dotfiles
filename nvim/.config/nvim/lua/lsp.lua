@@ -7,7 +7,9 @@ vim.pack.add({
 -- --- Tiny diagnostics
 -- Plugin that adds a non-intrusive way to view issues that the lsps find
 vim.pack.add({ { src = "https://github.com/rachartier/tiny-inline-diagnostic.nvim" } })
-require("tiny-inline-diagnostic").setup()
+require("tiny-inline-diagnostic").setup({})
+
+vim.diagnostic.config({ signs = false }) -- removes warning/error messages in the sign column
 
 -- --- Treesitter
 -- Install parsers and enable highlighting wherever a parser is available.
